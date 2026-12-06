@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Deep Dive — Saturday, 05/12/2026</title>
+<style>
+:root {
+  --bg: #f6f5f1; --card: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e4e2dc;
+  --accent: #0b6e4f; --accent-soft: #e3f1ec; --concept: #fff6e0; --concept-line: #f0d9a0;
+  --up: #0f7a45; --up-soft: #dff2e7; --down: #b3261e; --down-soft: #f9e1df;
+  --warn: #9a6200; --warn-soft: #fbefd6; --flat: #2d5fa8; --flat-soft: #e2ebf8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121214; --card: #1c1c1f; --text: #ececef; --muted: #9a9aa2; --line: #2c2c31;
+    --accent: #4cc39a; --accent-soft: #173229; --concept: #2a2415; --concept-line: #5a4a24;
+    --up: #4fc98a; --up-soft: #16301f; --down: #f2867d; --down-soft: #3a1b19;
+    --warn: #e8b45a; --warn-soft: #33270f; --flat: #8fb3ec; --flat-soft: #1a2638;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+header h1 { font-size: 1.6rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+.date { color: var(--muted); margin: 0 0 16px; }
+.overview { font-size: 1.05rem; margin: 0 0 20px; }
+nav {
+  position: sticky; top: 0; z-index: 1; background: var(--bg);
+  display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+nav a {
+  flex: none; text-decoration: none; color: var(--text); background: var(--card);
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: .9rem;
+}
+.concept {
+  background: var(--concept); border: 1px solid var(--concept-line); border-radius: 14px;
+  padding: 16px 18px; margin: 16px 0 8px;
+}
+.concept .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.concept h2 { margin: 4px 0 8px; font-size: 1.2rem; }
+.concept p { margin: 0 0 8px; }
+.concept .eg { font-size: .9rem; color: var(--muted); margin: 0; }
+.concept .eg a { color: var(--accent); }
+section h2 { font-size: 1.25rem; margin: 32px 0 12px; scroll-margin-top: 64px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px 16px; margin: 0 0 12px;
+}
+.meta { font-size: .8rem; color: var(--muted); margin-bottom: 4px; }
+.card h3 { font-size: 1.05rem; margin: 0 0 8px; line-height: 1.4; }
+.card h3 a { color: var(--text); text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.card p { margin: 0 0 6px; font-size: .95rem; }
+.card .q { color: var(--muted); font-style: italic; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.actions a {
+  text-decoration: none; font-size: .88rem; padding: 6px 12px; border-radius: 8px;
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.money { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 16px 0 8px; }
+.money .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.money h2 { margin: 4px 0 6px; font-size: 1.2rem; scroll-margin-top: 64px; }
+.money h3 { font-size: .95rem; margin: 18px 0 8px; }
+.money p { margin: 0 0 8px; font-size: .95rem; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.pill { font-size: .78rem; padding: 3px 10px; border-radius: 999px; background: var(--flat-soft); color: var(--flat); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 12px; }
+.kpi { border: 1px solid var(--line); border-top: 3px solid var(--flat); border-radius: 10px; padding: 8px 10px; }
+.kpi.up { border-top-color: var(--up); } .kpi.down { border-top-color: var(--down); }
+.kpi .k { font-size: .75rem; color: var(--muted); }
+.kpi .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi .c { font-size: .8rem; font-variant-numeric: tabular-nums; }
+.up-t { color: var(--up); } .down-t { color: var(--down); } .flat-t { color: var(--muted); }
+.bars { font-size: .85rem; font-variant-numeric: tabular-nums; }
+.bars .g { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 10px 0 4px; }
+.bar { display: grid; grid-template-columns: minmax(84px, 30%) 1fr 64px; align-items: center; gap: 8px; padding: 3px 0; }
+.bar .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .track { position: relative; height: 12px; border-left: 0; }
+.bar .track::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid var(--line); }
+.bar .fill { position: absolute; top: 0; height: 100%; border-radius: 3px; }
+.bar .fill.up { left: 50%; background: var(--up); } .bar .fill.down { right: 50%; background: var(--down); }
+.bar .pct { text-align: right; }
+.bar.approx { opacity: .6; }
+.flows { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.flows td { padding: 6px 4px; border-top: 1px solid var(--line); vertical-align: top; }
+.flows td:first-child { white-space: nowrap; font-weight: 600; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.box { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: .88rem; }
+.box ul { margin: 4px 0 0; padding-left: 18px; }
+.money ol { margin: 0; padding-left: 20px; font-size: .92rem; }
+.small { font-size: .8rem; color: var(--muted); }
+.small a { color: var(--muted); }
+.insights { width: 100%; border-collapse: collapse; font-size: .92rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.insights th, .insights td { text-align: left; padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+.insights th { border-top: 0; font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.closing { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.closing ul { margin: 0 0 10px; padding-left: 20px; }
+@media (max-width: 480px) { .cols { grid-template-columns: 1fr; } }
+footer { color: var(--muted); font-size: .85rem; margin-top: 40px; text-align: center; }
+</style></head><body><div class="wrap">
+<header><h1>📚 Deep Dive</h1>
+<p class="date">Saturday, 05/12/2026 · 4 bài · ⏱ khoảng 44 phút</p></header>
+<nav><a href="#business">🧠 Mô hình kinh doanh</a><a href="#marketing">📣 Marketing</a><a href="#growth">📈 Growth</a></nav>
+<section id="business"><h2>🧠 Mô hình kinh doanh</h2>
+<article class="card">
+<div class="meta">#1 · Trends.vc · ⏱ 14 phút</div>
+<h3><a href="https://trends.vc/micro-private-equity-5-figure-exits-weekend-rebuilds-buying-users/" target="_blank" rel="noopener">Micro Private Equity: 5-Figure Exits, Weekend Rebuilds, Buying Users</a></h3>
+<p>💡 Bài viết nói về micro private equity — mua lại các doanh nghiệp online nhỏ đã có product-market fit thay vì tự xây từ đầu — cùng các ví dụ người mua cá nhân, sàn giao dịch, quỹ nhỏ và nhà môi giới, điều đáng quan tâm khi AI khiến việc &#x27;build&#x27; rẻ đi nhưng tìm khách hàng vẫn khó.</p>
+<p>🧠 Khi năng lực xây sản phẩm trở nên phổ thông, thứ thực sự khan hiếm và đáng trả tiền là tệp người dùng, dòng doanh thu và product-market fit đã được chứng minh.</p>
+<p class="q">❓ Nếu bạn muốn khởi nghiệp, bạn sẽ tự xây từ con số 0 hay tìm mua một sản phẩm nhỏ đã có người dùng sẵn, và tiêu chí nào giúp bạn quyết định?</p>
+</article>
+<article class="card">
+<div class="meta">#2 · Trends.vc · ⏱ 14 phút</div>
+<h3><a href="https://trends.vc/what-broke-a-5-year-plateau-at-50000-arr/" target="_blank" rel="noopener">💡 What Broke a 5-Year Plateau at $50,000 ARR?</a></h3>
+<p>💡 Bản tin tổng hợp các phát hiện của founder: chuyện phá vỡ thế đi ngang nhiều năm ở mức doanh thu nhất định, cách chọn vấn đề đáng giải, chi phí ẩn của một ô nhập mật khẩu, cùng dự đoán về cách tính phí theo thời gian máy thực sự chạy.</p>
+<p>🧠 Tăng trưởng thường bị chặn bởi việc chọn sai vấn đề hoặc bởi những ma sát nhỏ trong trải nghiệm, và người dùng giỏi nhất ở việc cho bạn biết họ *không* cần gì.</p>
+<p class="q">❓ Trong sản phẩm ngân hàng số của bạn, chi tiết nhỏ nào trong luồng onboarding đang âm thầm chặn tăng trưởng giống như một ô nhập mật khẩu thừa?</p>
+</article>
+</section>
+<section id="marketing"><h2>📣 Marketing</h2>
+<article class="card">
+<div class="meta">#3 · Demand Curve · ⏱ 6 phút</div>
+<h3><a href="https://www.demandcurve.com/newsletters/growth-newsletter-355" target="_blank" rel="noopener">Fundamentals beat settings. Move the habit. Design words for AI.</a></h3>
+<p>💡 Bản tin growth bàn về việc các nền tảng quảng cáo ngày càng tự động hoá nên lợi thế dồn về nền tảng cơ bản, về một quảng cáo giành sự chú ý bằng cách đổi bối cảnh thói quen, và cách mô tả thiết kế đủ rõ để AI dựng được.</p>
+<p>🧠 Khi công cụ và thuật toán tự động hoá phần kỹ thuật, khác biệt cạnh tranh nằm ở nền tảng: hiểu khách hàng, thông điệp và khả năng diễn đạt ý tưởng chính xác.</p>
+<p class="q">❓ Nếu ngày mai mọi thiết lập chiến dịch đều do máy quyết, đâu là phần &#x27;căn bản&#x27; mà đội bạn vẫn phải tự làm tốt hơn đối thủ?</p>
+</article>
+</section>
+<section id="growth"><h2>📈 Growth</h2>
+<article class="card">
+<div class="meta">#4 · Elena&#x27;s Growth Scoop · ⏱ 10 phút</div>
+<h3><a href="https://www.elenaverna.com/p/6-mistakes-to-avoid-when-searching" target="_blank" rel="noopener">6 mistakes to avoid when searching for a job</a></h3>
+<p>💡 Tác giả kể 6 sai lầm từ chính sự nghiệp của mình khi tìm việc trong giai đoạn ngành công nghệ xáo trộn, đồng thời thừa nhận rằng không phải lúc nào ta cũng có đặc quyền kén chọn.</p>
+<p>🧠 Lựa chọn nơi mình đặt thời gian và năng lực là quyết định chiến lược chứ không chỉ là phản ứng với hoàn cảnh — và học từ sai lầm của người đi trước rẻ hơn tự trả giá.</p>
+<p class="q">❓ Bước đi nghề nghiệp tiếp theo của bạn đang được chọn vì nó đưa bạn gần hơn tới việc lập công ty, hay chỉ vì nó là cơ hội xuất hiện đúng lúc?</p>
+</article>
+</section>
+<p class="date">Tuần này chưa có bài cho: 📊 Thị trường, 💵 Tài chính, 🛠 Builders.</p>
+<footer>Còn 2 bài trong hàng đợi.</footer>
+</div></body></html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Deep Dive — Saturday, 19/12/2026</title>
+<style>
+:root {
+  --bg: #f6f5f1; --card: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e4e2dc;
+  --accent: #0b6e4f; --accent-soft: #e3f1ec; --concept: #fff6e0; --concept-line: #f0d9a0;
+  --up: #0f7a45; --up-soft: #dff2e7; --down: #b3261e; --down-soft: #f9e1df;
+  --warn: #9a6200; --warn-soft: #fbefd6; --flat: #2d5fa8; --flat-soft: #e2ebf8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121214; --card: #1c1c1f; --text: #ececef; --muted: #9a9aa2; --line: #2c2c31;
+    --accent: #4cc39a; --accent-soft: #173229; --concept: #2a2415; --concept-line: #5a4a24;
+    --up: #4fc98a; --up-soft: #16301f; --down: #f2867d; --down-soft: #3a1b19;
+    --warn: #e8b45a; --warn-soft: #33270f; --flat: #8fb3ec; --flat-soft: #1a2638;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+header h1 { font-size: 1.6rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+.date { color: var(--muted); margin: 0 0 16px; }
+.overview { font-size: 1.05rem; margin: 0 0 20px; }
+nav {
+  position: sticky; top: 0; z-index: 1; background: var(--bg);
+  display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+nav a {
+  flex: none; text-decoration: none; color: var(--text); background: var(--card);
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: .9rem;
+}
+.concept {
+  background: var(--concept); border: 1px solid var(--concept-line); border-radius: 14px;
+  padding: 16px 18px; margin: 16px 0 8px;
+}
+.concept .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.concept h2 { margin: 4px 0 8px; font-size: 1.2rem; }
+.concept p { margin: 0 0 8px; }
+.concept .eg { font-size: .9rem; color: var(--muted); margin: 0; }
+.concept .eg a { color: var(--accent); }
+section h2 { font-size: 1.25rem; margin: 32px 0 12px; scroll-margin-top: 64px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px 16px; margin: 0 0 12px;
+}
+.meta { font-size: .8rem; color: var(--muted); margin-bottom: 4px; }
+.card h3 { font-size: 1.05rem; margin: 0 0 8px; line-height: 1.4; }
+.card h3 a { color: var(--text); text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.card p { margin: 0 0 6px; font-size: .95rem; }
+.card .q { color: var(--muted); font-style: italic; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.actions a {
+  text-decoration: none; font-size: .88rem; padding: 6px 12px; border-radius: 8px;
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.money { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 16px 0 8px; }
+.money .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.money h2 { margin: 4px 0 6px; font-size: 1.2rem; scroll-margin-top: 64px; }
+.money h3 { font-size: .95rem; margin: 18px 0 8px; }
+.money p { margin: 0 0 8px; font-size: .95rem; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.pill { font-size: .78rem; padding: 3px 10px; border-radius: 999px; background: var(--flat-soft); color: var(--flat); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 12px; }
+.kpi { border: 1px solid var(--line); border-top: 3px solid var(--flat); border-radius: 10px; padding: 8px 10px; }
+.kpi.up { border-top-color: var(--up); } .kpi.down { border-top-color: var(--down); }
+.kpi .k { font-size: .75rem; color: var(--muted); }
+.kpi .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi .c { font-size: .8rem; font-variant-numeric: tabular-nums; }
+.up-t { color: var(--up); } .down-t { color: var(--down); } .flat-t { color: var(--muted); }
+.bars { font-size: .85rem; font-variant-numeric: tabular-nums; }
+.bars .g { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 10px 0 4px; }
+.bar { display: grid; grid-template-columns: minmax(84px, 30%) 1fr 64px; align-items: center; gap: 8px; padding: 3px 0; }
+.bar .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .track { position: relative; height: 12px; border-left: 0; }
+.bar .track::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid var(--line); }
+.bar .fill { position: absolute; top: 0; height: 100%; border-radius: 3px; }
+.bar .fill.up { left: 50%; background: var(--up); } .bar .fill.down { right: 50%; background: var(--down); }
+.bar .pct { text-align: right; }
+.bar.approx { opacity: .6; }
+.flows { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.flows td { padding: 6px 4px; border-top: 1px solid var(--line); vertical-align: top; }
+.flows td:first-child { white-space: nowrap; font-weight: 600; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.box { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: .88rem; }
+.box ul { margin: 4px 0 0; padding-left: 18px; }
+.money ol { margin: 0; padding-left: 20px; font-size: .92rem; }
+.small { font-size: .8rem; color: var(--muted); }
+.small a { color: var(--muted); }
+.insights { width: 100%; border-collapse: collapse; font-size: .92rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.insights th, .insights td { text-align: left; padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+.insights th { border-top: 0; font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.closing { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.closing ul { margin: 0 0 10px; padding-left: 20px; }
+@media (max-width: 480px) { .cols { grid-template-columns: 1fr; } }
+footer { color: var(--muted); font-size: .85rem; margin-top: 40px; text-align: center; }
+</style></head><body><div class="wrap">
+<header><h1>📚 Deep Dive</h1>
+<p class="date">Saturday, 19/12/2026 · 6 bài · ⏱ khoảng 59 phút</p></header>
+<nav><a href="#business">🧠 Mô hình kinh doanh</a><a href="#marketing">📣 Marketing</a><a href="#growth">📈 Growth</a></nav>
+<section id="business"><h2>🧠 Mô hình kinh doanh</h2>
+<article class="card">
+<div class="meta">#1 · Trends.vc · ⏱ 14 phút</div>
+<h3><a href="https://trends.vc/how-did-apify-go-from-2-users-to-25m-a-year/" target="_blank" rel="noopener">🚀 How Did Apify Go From 2 Users to $25M a Year?</a></h3>
+<p>💡 Bản tin tổng hợp các công cụ, dự đoán và câu chuyện tăng trưởng của Apify, kèm ý tưởng rằng tốc độ là lợi thế cạnh tranh lớn nhất của startup giai đoạn đầu và ví dụ dịch vụ reverse recruiting chuyển từ thu phí hàng tháng sang chỉ thu phí sau khi ứng viên có việc.</p>
+<p>🧠 Mô hình định giá gắn với kết quả thật của khách hàng có thể giảm hoàn tiền và thắng đối thủ thu phí trước, còn tốc độ ra mắt là lợi thế khó sao chép.</p>
+<p class="q">❓ Nếu sản phẩm của bạn ở ngân hàng số chỉ tính phí khi khách thật sự đạt được kết quả họ cần, mô hình doanh thu và chỉ số của bạn sẽ thay đổi thế nào?</p>
+</article>
+<article class="card">
+<div class="meta">#2 · Trends.vc · ⏱ 15 phút</div>
+<h3><a href="https://trends.vc/ambient-ai-apps-full-day-transcripts-wiretap-watches-broken-promises/" target="_blank" rel="noopener">Ambient AI Apps: Full-Day Transcripts, Wiretap Watches, Broken Promises</a></h3>
+<p>💡 Bài phân tích làn sóng ứng dụng AI &#x27;ambient&#x27; ghi âm cả ngày — từ app ghi chú cuộc họp, coaching bán hàng trực tiếp đến scribe y tế — cùng các câu hỏi gai góc về tính hợp pháp, quyền riêng tư và rủi ro rò rỉ dữ liệu.</p>
+<p>🧠 Khi sản phẩm thu thập dữ liệu nhạy cảm, niềm tin và sự tuân thủ pháp lý chính là tính năng cốt lõi chứ không phải phần phụ thêm sau.</p>
+<p class="q">❓ Sản phẩm của bạn đang thu thập dữ liệu nào mà khách hàng sẽ thấy khó chịu nếu biết rõ, và bạn sẽ thiết kế lại sự minh bạch ra sao?</p>
+</article>
+</section>
+<section id="marketing"><h2>📣 Marketing</h2>
+<article class="card">
+<div class="meta">#3 · Demand Curve · ⏱ 7 phút</div>
+<h3><a href="https://www.demandcurve.com/newsletters/growth-newsletter-357" target="_blank" rel="noopener">Your hair stylist as a channel. The 4 forces behind every purchase. Better AI prompts.</a></h3>
+<p>💡 Bản tin growth bàn về bốn lực kéo–đẩy quyết định việc một người có đổi sang sản phẩm mới hay không, cách mượn niềm tin từ những người khách hàng vốn đã trò chuyện mỗi tuần, và cách viết prompt AI tốt hơn.</p>
+<p>🧠 Chuyển đổi không chỉ cần sản phẩm tốt hơn mà cần giảm lực cản và nỗi lo khi rời bỏ cái cũ, đồng thời có thể vay niềm tin từ kênh người quen.</p>
+<p class="q">❓ Với khách hàng đang dùng ngân hàng khác, đâu là lực cản lớn nhất khiến họ không chuyển, và ai là &#x27;người quen&#x27; có thể bảo chứng cho bạn?</p>
+</article>
+<article class="card">
+<div class="meta">#4 · Demand Curve · ⏱ 7 phút</div>
+<h3><a href="https://www.demandcurve.com/newsletters/growth-newsletter-356" target="_blank" rel="noopener">Absurd alternatives, slowing down to speed up, and super specific callouts.</a></h3>
+<p>💡 Ba góc nhìn từ người trực tiếp chạy quảng cáo: dùng &#x27;absurd alternatives&#x27; trong sáng tạo, đôi khi chậm lại để đi nhanh hơn, và gọi tên nhóm khách hàng thật cụ thể trong thông điệp.</p>
+<p>🧠 Thông điệp càng cụ thể với một nhóm người càng hiệu quả, và dành thời gian cho chiến lược trước khi tăng chi tiêu sẽ tiết kiệm hơn là chạy vội.</p>
+<p class="q">❓ Bạn có thể viết lại thông điệp của một tính năng sao cho nhắm đúng một nhóm người dùng rất cụ thể thay vì &#x27;mọi khách hàng&#x27; không?</p>
+</article>
+</section>
+<section id="growth"><h2>📈 Growth</h2>
+<article class="card">
+<div class="meta">#5 · Elena&#x27;s Growth Scoop · ⏱ 9 phút</div>
+<h3><a href="https://www.elenaverna.com/p/my-predictions-for-b2b-in-2027" target="_blank" rel="noopener">My predictions for B2B in 2027</a></h3>
+<p>💡 Elena Verna đưa ra loạt dự đoán cho B2B năm 2027, trong đó có luận điểm rằng dịch vụ sẽ là người thắng bất ngờ của kỷ nguyên AI vì tốc độ công nghệ đã vượt quá khả năng con người và tổ chức kịp thích nghi.</p>
+<p>🧠 Khoảng cách giữa công nghệ mới và khả năng áp dụng của tổ chức chính là cơ hội kinh doanh — ai giúp khách hàng thật sự dùng được sẽ có giá trị hơn ai chỉ bán công cụ.</p>
+<p class="q">❓ Ở sản phẩm bạn đang làm, bao nhiêu phần giá trị đến từ tính năng và bao nhiêu đến từ việc giúp người dùng thay đổi thói quen?</p>
+</article>
+<article class="card">
+<div class="meta">#6 · Elena&#x27;s Growth Scoop · ⏱ 7 phút</div>
+<h3><a href="https://www.elenaverna.com/p/the-machines-are-here-can-we-be-more" target="_blank" rel="noopener">The machines are here. Can we be more human at work now?</a></h3>
+<p>💡 Bài viết chỉ ra mâu thuẫn ở nơi làm việc: công ty muốn nhân viên tận tâm như founder nhưng lại không chấp nhận biểu hiện cảm xúc, và đặt câu hỏi liệu khi máy móc đã làm phần việc máy móc thì con người có thể được là người hơn không.</p>
+<p>🧠 Văn hóa đòi hỏi quyền sở hữu mà không cho phép sự thật thà về cảm xúc sẽ không bền — chuẩn mực làm việc cần được thiết kế lại chứ không thừa kế mặc định.</p>
+<p class="q">❓ Trong nhóm của bạn, hành vi &#x27;chuyên nghiệp&#x27; nào thực ra chỉ là thói quen cũ đang cản trở sự thẳng thắn và quyền chủ động?</p>
+</article>
+</section>
+<p class="date">Tuần này chưa có bài cho: 📊 Thị trường, 💵 Tài chính, 🛠 Builders.</p>
+<footer>Còn 1 bài trong hàng đợi.</footer>
+</div></body></html>

@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Daily Brief — Saturday, 26/12/2026</title>
+<style>
+:root {
+  --bg: #f6f5f1; --card: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e4e2dc;
+  --accent: #0b6e4f; --accent-soft: #e3f1ec; --concept: #fff6e0; --concept-line: #f0d9a0;
+  --up: #0f7a45; --up-soft: #dff2e7; --down: #b3261e; --down-soft: #f9e1df;
+  --warn: #9a6200; --warn-soft: #fbefd6; --flat: #2d5fa8; --flat-soft: #e2ebf8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121214; --card: #1c1c1f; --text: #ececef; --muted: #9a9aa2; --line: #2c2c31;
+    --accent: #4cc39a; --accent-soft: #173229; --concept: #2a2415; --concept-line: #5a4a24;
+    --up: #4fc98a; --up-soft: #16301f; --down: #f2867d; --down-soft: #3a1b19;
+    --warn: #e8b45a; --warn-soft: #33270f; --flat: #8fb3ec; --flat-soft: #1a2638;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+header h1 { font-size: 1.6rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+.date { color: var(--muted); margin: 0 0 16px; }
+.overview { font-size: 1.05rem; margin: 0 0 20px; }
+nav {
+  position: sticky; top: 0; z-index: 1; background: var(--bg);
+  display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+nav a {
+  flex: none; text-decoration: none; color: var(--text); background: var(--card);
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: .9rem;
+}
+.concept {
+  background: var(--concept); border: 1px solid var(--concept-line); border-radius: 14px;
+  padding: 16px 18px; margin: 16px 0 8px;
+}
+.concept .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.concept h2 { margin: 4px 0 8px; font-size: 1.2rem; }
+.concept p { margin: 0 0 8px; }
+.concept .eg { font-size: .9rem; color: var(--muted); margin: 0; }
+.concept .eg a { color: var(--accent); }
+section h2 { font-size: 1.25rem; margin: 32px 0 12px; scroll-margin-top: 64px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px 16px; margin: 0 0 12px;
+}
+.meta { font-size: .8rem; color: var(--muted); margin-bottom: 4px; }
+.card h3 { font-size: 1.05rem; margin: 0 0 8px; line-height: 1.4; }
+.card h3 a { color: var(--text); text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.card p { margin: 0 0 6px; font-size: .95rem; }
+.card .q { color: var(--muted); font-style: italic; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.actions a {
+  text-decoration: none; font-size: .88rem; padding: 6px 12px; border-radius: 8px;
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.money { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 16px 0 8px; }
+.money .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.money h2 { margin: 4px 0 6px; font-size: 1.2rem; scroll-margin-top: 64px; }
+.money h3 { font-size: .95rem; margin: 18px 0 8px; }
+.money p { margin: 0 0 8px; font-size: .95rem; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.pill { font-size: .78rem; padding: 3px 10px; border-radius: 999px; background: var(--flat-soft); color: var(--flat); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 12px; }
+.kpi { border: 1px solid var(--line); border-top: 3px solid var(--flat); border-radius: 10px; padding: 8px 10px; }
+.kpi.up { border-top-color: var(--up); } .kpi.down { border-top-color: var(--down); }
+.kpi .k { font-size: .75rem; color: var(--muted); }
+.kpi .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi .c { font-size: .8rem; font-variant-numeric: tabular-nums; }
+.up-t { color: var(--up); } .down-t { color: var(--down); } .flat-t { color: var(--muted); }
+.bars { font-size: .85rem; font-variant-numeric: tabular-nums; }
+.bars .g { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 10px 0 4px; }
+.bar { display: grid; grid-template-columns: minmax(84px, 30%) 1fr 64px; align-items: center; gap: 8px; padding: 3px 0; }
+.bar .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .track { position: relative; height: 12px; border-left: 0; }
+.bar .track::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid var(--line); }
+.bar .fill { position: absolute; top: 0; height: 100%; border-radius: 3px; }
+.bar .fill.up { left: 50%; background: var(--up); } .bar .fill.down { right: 50%; background: var(--down); }
+.bar .pct { text-align: right; }
+.bar.approx { opacity: .6; }
+.flows { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.flows td { padding: 6px 4px; border-top: 1px solid var(--line); vertical-align: top; }
+.flows td:first-child { white-space: nowrap; font-weight: 600; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.box { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: .88rem; }
+.box ul { margin: 4px 0 0; padding-left: 18px; }
+.money ol { margin: 0; padding-left: 20px; font-size: .92rem; }
+.small { font-size: .8rem; color: var(--muted); }
+.small a { color: var(--muted); }
+.insights { width: 100%; border-collapse: collapse; font-size: .92rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.insights th, .insights td { text-align: left; padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+.insights th { border-top: 0; font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.closing { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.closing ul { margin: 0 0 10px; padding-left: 20px; }
+@media (max-width: 480px) { .cols { grid-template-columns: 1fr; } }
+footer { color: var(--muted); font-size: .85rem; margin-top: 40px; text-align: center; }
+</style></head><body><div class="wrap">
+<header><h1>🗞 Daily Brief</h1>
+<p class="date">Saturday, 26/12/2026 · 26 tin chọn lọc từ 94 tiêu đề</p>
+<p class="overview">Dòng tin hôm nay cho thấy hai lực kéo ngược chiều: bên ngoài là căng thẳng công nghệ Mỹ - Trung và thuế phòng vệ thương mại siết biên lợi nhuận xuất khẩu, bên trong là tỷ giá hạ nhiệt, lãi suất được dự báo đi ngang nhưng thị trường chứng khoán vừa mất 70 điểm và áp lực giải chấp lan sang nhóm bất động sản. Với người làm sản phẩm ở ngân hàng số, đây là giai đoạn chi phí vốn và rủi ro tín dụng quan trọng hơn câu chuyện tăng trưởng người dùng bằng mọi giá.</p>
+</header>
+<nav>
+<a href="#concept">💡 Concept</a>
+<a href="#must_know">🌍 Must know</a>
+<a href="#business">🧠 How business works</a>
+<a href="#opportunities">🚀 Money &amp; opportunities</a>
+<a href="#work">🏦 Your work</a>
+<a href="#insights">🧭 Insight</a>
+</nav>
+<div class="concept" id="concept">
+<div class="label">Concept of the day</div>
+<h2>Conversion funnel friction (ma sát trong phễu chuyển đổi)</h2>
+<p>Mỗi sản phẩm số đều có một &#x27;phễu&#x27;: người dùng đi từ biết đến, đăng ký, xác thực, rồi mới thực sự dùng. Mỗi bước thừa - một cú chạm, một màn hình xác nhận, một lần chuyển app - đều làm rơi rớt một phần người dùng, đó gọi là ma sát. Bài học kinh điển là nhiều khi chỉ sửa một chi tiết nhỏ (một đường link, một nút bấm đúng chỗ) đã nâng tỷ lệ hoàn tất vài phần trăm mà không tốn thêm đồng marketing nào. VNeID gom tìm lộ trình, tra cứu và đặt vé vào một nơi chính là cắt ma sát: người dân không phải nhảy qua nhiều app và nhiều lần thanh toán. Với ngân hàng số, mỗi phần trăm hoàn tất thêm ở bước eKYC hay bước xác nhận thanh toán có giá trị đúng bằng tiền thật, vì chi phí thu hút khách hàng đã chi rồi.</p>
+<p class="eg">Ví dụ hôm nay: <a href="https://vnexpress.net/vneid-them-tien-ich-tim-lo-trinh-dat-ve-phuong-tien-giao-thong-5160282.html" target="_blank" rel="noopener">VNeID thêm tiện ích tìm lộ trình, đặt vé phương tiện giao thông</a></p>
+</div>
+<section id="must_know"><h2>🌍 Must know</h2>
+<article class="card">
+<div class="meta">#1 · VnExpress Kinh Doanh</div>
+<h3><a href="https://vnexpress.net/du-luat-siet-ban-chip-my-sang-trung-quoc-quy-dinh-nhung-gi-5160268.html" target="_blank" rel="noopener">Dự luật siết bán chip Mỹ sang Trung Quốc quy định những gì?</a></h3>
+<p>💡 Dự luật Mỹ siết bán chip và thiết bị sản xuất chip sang Trung Quốc, kèm yêu cầu truy vết chip và sự hợp tác từ đồng minh, còn Bắc Kinh dọa trả đũa.</p>
+<p>🧠 Khi hạ tầng tính toán bị chính trị hóa, chi phí và nguồn cung công nghệ trở thành biến số chiến lược, không còn là quyết định mua sắm thuần kỹ thuật.</p>
+<p class="q">❓ Nếu giá hoặc nguồn cung hạ tầng AI tăng gấp đôi trong 12 tháng, sản phẩm nào của bạn sẽ chết trước?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_1">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_1">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#2 · VnExpress Tin Nổi Bật</div>
+<h3><a href="https://vnexpress.net/gia-usd-ngan-hang-giam-5-phien-lien-tiep-5160065.html" target="_blank" rel="noopener">Giá USD ngân hàng giảm 5 phiên liên tiếp</a></h3>
+<p>💡 Giá USD bán ra tại Vietcombank giảm hơn 250 đồng qua 5 phiên, về sát 26.000 đồng, tỷ giá trung tâm cũng hạ nhiệt.</p>
+<p>🧠 Tỷ giá hạ nhiệt làm giảm áp lực lên lãi suất và chi phí vốn ngoại tệ - yếu tố trực tiếp quyết định giá vốn của ngân hàng và phí quy đổi trên giao dịch thẻ quốc tế.</p>
+<p class="q">❓ Mức phí chuyển đổi ngoại tệ trên thẻ của bạn có phản ánh kịp biến động tỷ giá, hay bạn đang âm thầm lời/lỗ với khách?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_2">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_2">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#3 · VnExpress Kinh Doanh</div>
+<h3><a href="https://vnexpress.net/thue-vat-voi-nhieu-hang-hoa-dich-vu-tro-lai-muc-10-tu-dau-2027-5160306.html" target="_blank" rel="noopener">Thuế VAT với nhiều hàng hóa, dịch vụ trở lại mức 10% từ đầu 2027</a></h3>
+<p>💡 Bộ Tài chính xác định hàng hóa, dịch vụ đang hưởng VAT 8% sẽ trở lại 10% từ 1/1/2027.</p>
+<p>🧠 Thay đổi thuế gián thu dịch chuyển trực tiếp vào giá bán lẻ và sức mua; doanh nghiệp cần chuẩn bị kịch bản giá và dòng tiền trước ngày hiệu lực chứ không phải sau.</p>
+<p class="q">❓ Nếu sức mua giảm vài phần trăm từ đầu 2027, bạn cắt ngân sách khuyến mãi hay giữ để giành thị phần?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_3">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_3">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#4 · CafeBiz Câu chuyện KD</div>
+<h3><a href="https://cafebiz.vn/thuy-san-vua-lap-ky-luc-xuat-khau-125-ty-usd-chu-tich-vasep-van-noi-thang-noi-lo-17626122518044893.chn" target="_blank" rel="noopener">Thủy sản vừa lập kỷ lục xuất khẩu 12,5 tỷ USD, Chủ tịch VASEP vẫn nói thẳng nỗi lo</a></h3>
+<p>💡 Thủy sản lập kỷ lục xuất khẩu 12,5 tỷ USD nhưng Chủ tịch VASEP lo mức thuế chống trợ cấp sơ bộ từ Mỹ.</p>
+<p>🧠 Doanh thu kỷ lục không bằng biên lợi nhuận bền vững: một dòng thuế phòng vệ thương mại có thể xóa sạch lợi thế chi phí của cả ngành.</p>
+<p class="q">❓ Doanh nghiệp bạn phục vụ có bao nhiêu phần trăm doanh thu phụ thuộc một thị trường xuất khẩu duy nhất?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_4">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_4">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#5 · CafeF</div>
+<h3><a href="https://cafef.vn/vn-index-mat-70-diem-trong-tuan-khoi-ngoai-chi-hon-8000-ty-dong-mua-vao-nhung-van-manh-tay-xa-mot-co-phieu-hang-khong-18826122600025144.chn" target="_blank" rel="noopener">VN-Index mất 70 điểm trong tuần, khối ngoại chi hơn 8.000 tỷ đồng mua vào nhưng vẫn mạnh tay &quot;xả&quot; một cổ phiếu hàng không</a></h3>
+<p>💡 VN-Index mất 70 điểm trong tuần, khối ngoại bán ròng hơn 900 tỷ dù chi hơn 8.000 tỷ mua vào và vẫn ưu ái FPT.</p>
+<p>🧠 Dòng tiền ngoại không rút đều mà chọn lọc theo chất lượng doanh nghiệp; nhìn vào nơi tiền đi tới quan trọng hơn nhìn chỉ số chung.</p>
+<p class="q">❓ Nếu tài sản khách hàng VIP của bạn gắn với chứng khoán, bạn thay đổi gì trong chính sách hạn mức tín dụng?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_5">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_5">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#6 · CafeF</div>
+<h3><a href="https://cafef.vn/dragon-capital-du-bao-bat-ngo-ve-chung-khoan-nam-2027-1882612252213052.chn" target="_blank" rel="noopener">Dragon Capital dự báo bất ngờ về chứng khoán năm 2027</a></h3>
+<p>💡 Dragon Capital dự báo lãi suất huy động 2027 dao động quanh mặt bằng hiện tại nhưng thị trường vẫn có cơ hội khởi sắc.</p>
+<p>🧠 Lãi suất đi ngang nghĩa là ngân hàng khó cải thiện NIM bằng giá vốn; tăng trưởng lợi nhuận phải đến từ cơ cấu khách hàng và phí dịch vụ.</p>
+<p class="q">❓ Trong kịch bản lãi suất phẳng cả năm, nguồn thu phi lãi nào của bạn có thể tăng gấp đôi?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_6">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_6">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#7 · The Verge</div>
+<h3><a href="https://www.theverge.com/transportation/1058612/vw-china-ev-crisis-western-automakers-warning" target="_blank" rel="noopener">Volkswagen is the canary in China’s automotive coal mine</a></h3>
+<p>💡 Volkswagen lỗ 6,5 tỷ USD một quý và đối mặt mối đe dọa sinh tử từ thị trường ô tô Trung Quốc.</p>
+<p>🧠 Quy mô và thương hiệu trăm năm không bảo vệ được khi đối thủ đổi nền tảng công nghệ và cấu trúc chi phí; moat cũ có thể bốc hơi trong vài năm.</p>
+<p class="q">❓ Đâu là &#x27;động cơ đốt trong&#x27; trong mô hình kinh doanh ngân hàng của bạn - thứ đang sinh lời nhưng sẽ lỗi thời?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_7">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_7">💬 Hỏi thêm</a>
+</div></article>
+</section>
+<section id="business"><h2>🧠 How business works</h2>
+<article class="card">
+<div class="meta">#8 · CafeBiz Câu chuyện KD</div>
+<h3><a href="https://cafebiz.vn/abbank-dat-coc-gan-1300-ty-dong-cho-geleximco-de-thue-tru-so-moi-trong-36-nam-176261225163726698.chn" target="_blank" rel="noopener">ABBank đặt cọc gần 1.300 tỷ đồng cho Geleximco để thuê trụ sở mới trong 36 năm</a></h3>
+<p>💡 ABBank đặt cọc gần 1.300 tỷ đồng thuê trụ sở của chính cổ đông lớn Geleximco trong 36 năm.</p>
+<p>🧠 Giao dịch với bên liên quan là nơi giá trị có thể âm thầm rời khỏi doanh nghiệp; đọc báo cáo tài chính ngân hàng phải nhìn cả chi phí cố định dài hạn, không chỉ NIM.</p>
+<p class="q">❓ Nếu bạn là cổ đông nhỏ, bạn sẽ đặt ba câu hỏi gì về hợp đồng thuê 36 năm này?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_8">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_8">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#9 · VnExpress Kinh Doanh</div>
+<h3><a href="https://vnexpress.net/cong-ty-lien-quan-ong-bui-thanh-nhon-bi-ban-giai-chap-co-phieu-novaland-5160320.html" target="_blank" rel="noopener">Công ty liên quan ông Bùi Thành Nhơn bị bán giải chấp cổ phiếu Novaland</a></h3>
+<p>💡 Công ty liên quan ông Bùi Thành Nhơn bị bán giải chấp 89.455 cổ phiếu Novaland trước khi mã này về đáy gần một tháng.</p>
+<p>🧠 Cầm cố cổ phiếu để vay là đòn bẩy hai chiều: giá giảm kích hoạt bán giải chấp, bán giải chấp lại kéo giá giảm tiếp - vòng xoáy thanh khoản điển hình.</p>
+<p class="q">❓ Danh mục cho vay của bạn có bao nhiêu tài sản bảo đảm mà giá trị sẽ rơi đúng lúc khách cần bán?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_9">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_9">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#10 · CafeBiz Câu chuyện KD</div>
+<h3><a href="https://cafebiz.vn/hung-thinh-rut-khoi-du-an-hanoi-melody-residences-tung-gay-sot-voi-muc-chiet-khau-khung-176261225175800842.chn" target="_blank" rel="noopener">Hưng Thịnh rút khỏi dự án Hanoi Melody Residences từng gây sốt với mức chiết khấu khủng</a></h3>
+<p>💡 Hưng Thịnh rút khỏi Hanoi Melody Residences, dự án từng chiết khấu tới 38% cho khách thanh toán sớm.</p>
+<p>🧠 Chiết khấu khủng cho thanh toán sớm thực chất là huy động vốn giá cao trá hình; khi dự án đình trệ, chi phí đó biến thành gánh nặng không trả nổi.</p>
+<p class="q">❓ Chương trình ưu đãi nào của bạn thực ra là đi vay khách hàng với lãi suất ẩn rất cao?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_10">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_10">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#11 · CafeF</div>
+<h3><a href="https://cafef.vn/giam-doc-afc-vietnam-fund-ke-ve-lan-mua-co-phieu-ngan-hang-lo-toi-90-phai-mat-11-nam-gia-moi-tro-lai-diem-mua-188261225221159516.chn" target="_blank" rel="noopener">Giám đốc AFC Vietnam Fund kể về lần mua cổ phiếu ngân hàng lỗ tới 90%, phải mất 11 năm giá mới trở lại điểm mua</a></h3>
+<p>💡 Giám đốc đầu tư AFC Vietnam Fund kể lần mua cổ phiếu ngân hàng năm 2007 lỗ tới 90% và mất 11 năm giá mới về điểm mua.</p>
+<p>🧠 Giá mua quyết định lợi nhuận nhiều hơn chất lượng doanh nghiệp; mua đúng công ty ở sai định giá vẫn mất cả một thập kỷ.</p>
+<p class="q">❓ Bạn đang định giá cơ hội nghề nghiệp hay startup của mình theo kỳ vọng nào, và kỳ vọng đó có bao nhiêu phần trăm là thị trường đang hưng phấn?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_11">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_11">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#12 · CafeBiz Câu chuyện KD</div>
+<h3><a href="https://cafebiz.vn/khu-cong-nghiep-tan-cang-thanh-hoa-dau-moc-moi-cua-tan-cang-sai-gon-176261225181053088.chn" target="_blank" rel="noopener">Khu công nghiệp Tân Cảng Thanh Hóa: Dấu mốc mới của Tân Cảng Sài Gòn</a></h3>
+<p>💡 Tân Cảng Sài Gòn làm KCN Tân Cảng Thanh Hóa quy mô 160,91 ha, vốn hơn 1.969 tỷ đồng, mở rộng sang hạ tầng công nghiệp.</p>
+<p>🧠 Doanh nghiệp logistics đi ngược chuỗi giá trị để sở hữu đất và hạ tầng - cách kinh điển để biến dịch vụ biên mỏng thành tài sản thu tiền thuê dài hạn.</p>
+<p class="q">❓ Sản phẩm của bạn đang bán dịch vụ hay đang xây tài sản tạo dòng tiền lặp lại?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_12">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_12">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#13 · VnEconomy Thế giới</div>
+<h3><a href="https://vneconomy.vn/ai-chu-quyen-mo-ra-co-hoi-lon-cho-doanh-nghiep-cong-nghe-trung-quoc.htm" target="_blank" rel="noopener">AI chủ quyền mở ra cơ hội lớn cho doanh nghiệp công nghệ Trung Quốc</a></h3>
+<p>💡 AI mã nguồn mở chi phí thấp và nhu cầu AI chủ quyền đang mở đường cho doanh nghiệp công nghệ Trung Quốc ra toàn cầu.</p>
+<p>🧠 Khi một lớp công nghệ bị hàng hóa hóa bởi mã nguồn mở, lợi thế chuyển từ mô hình sang phân phối, tuân thủ dữ liệu và quan hệ với chính phủ.</p>
+<p class="q">❓ Nếu mô hình AI gần như miễn phí, lớp giá trị nào trong sản phẩm ngân hàng của bạn vẫn thu được tiền?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_13">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_13">💬 Hỏi thêm</a>
+</div></article>
+</section>
+<section id="opportunities"><h2>🚀 Money &amp; opportunities</h2>
+<article class="card">
+<div class="meta">#14 · SEA Startups</div>
+<h3><a href="https://vietcetera.com/en/vietnam-eyes-new-ipo-wave-as-ma-shifts-toward-larger-deals" target="_blank" rel="noopener">Vietnam Eyes New IPO Wave As M&amp;A Shifts Toward Larger Deals</a></h3>
+<p>💡 Việt Nam kỳ vọng làn sóng IPO mới trong khi M&amp;A dịch chuyển sang các thương vụ quy mô lớn hơn.</p>
+<p>🧠 Cửa thoái vốn mở ra là tín hiệu quan trọng nhất cho startup và nhà đầu tư: có đường ra thì vòng gọi vốn sớm mới định giá được.</p>
+<p class="q">❓ Nếu bạn khởi nghiệp ở Việt Nam hôm nay, bạn thiết kế công ty để IPO hay để được mua lại?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_14">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_14">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#15 · CafeBiz Câu chuyện KD</div>
+<h3><a href="https://cafebiz.vn/dn-cua-ty-phu-pham-nhat-vuong-khai-truong-10-sieu-tram-sac-xuyen-viet-moi-tram-rong-7000-m2-phuc-vu-100-o-to-dien-cung-luc-176261225181400453.chn" target="_blank" rel="noopener">DN của tỷ phú Phạm Nhật Vượng khai trương 10 siêu trạm sạc xuyên Việt: Mỗi trạm rộng 7.000 m2, phục vụ 100 ô tô điện cùng lúc</a></h3>
+<p>💡 V-Green khai trương 10 siêu trạm sạc xuyên Việt, mỗi trạm 7.000 m2 phục vụ 100 xe cùng lúc, mục tiêu 83 siêu trạm trước Tết 2027.</p>
+<p>🧠 Hạ tầng đi trước nhu cầu là canh bạc kinh điển để tạo hiệu ứng mạng lưới và khóa khách hàng; ai sở hữu điểm sạc sẽ sở hữu dữ liệu và dòng thanh toán của xe điện.</p>
+<p class="q">❓ Nếu là ngân hàng số, bạn sẽ gắn thẻ hay ví của mình vào luồng thanh toán trạm sạc bằng cách nào?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_15">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_15">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#16 · TechCrunch Startups</div>
+<h3><a href="https://techcrunch.com/2026/12/25/meet-the-new-european-unicorns-of-2026/" target="_blank" rel="noopener">A look back at the European unicorns of 2026</a></h3>
+<p>💡 Châu Âu có 57 kỳ lân mới trong năm 2026, hơn một con mỗi tuần.</p>
+<p>🧠 Số kỳ lân là chỉ báo về khẩu vị vốn toàn cầu; khi vốn tăng tốc ở một khu vực, nhân tài và định giá ở các khu vực khác cũng được kéo theo.</p>
+<p class="q">❓ Ngành nào trong danh sách đó có thể sao chép được ở Đông Nam Á với chi phí thấp hơn nhiều?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_16">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_16">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#17 · VnEconomy Thế giới</div>
+<h3><a href="https://vneconomy.vn/robot-hinh-nguoi-cua-trung-quoc-buoc-tien-lon-va-moi-lo-bong-bong.htm" target="_blank" rel="noopener">Robot hình người của Trung Quốc: Bước tiến lớn và mối lo bong bóng</a></h3>
+<p>💡 Trung Quốc xem robot hình người là lĩnh vực đang vượt Mỹ nhưng chính họ lo rủi ro bong bóng.</p>
+<p>🧠 Khi chính người trong cuộc cảnh báo bong bóng, cơ hội thực nằm ở lớp cung ứng linh kiện và phần mềm hơn là ở sản phẩm cuối.</p>
+<p class="q">❓ Trong một cơn sốt công nghệ, bạn chọn bán cuốc xẻng hay đi đào vàng?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_17">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_17">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#18 · VnExpress KHCN</div>
+<h3><a href="https://vnexpress.net/openai-co-the-sap-mo-cua-hang-ban-thiet-bi-phan-cung-5160086.html" target="_blank" rel="noopener">OpenAI có thể sắp mở cửa hàng bán thiết bị phần cứng</a></h3>
+<p>💡 OpenAI tuyển người phụ trách chiến lược bán lẻ và trưng bày sản phẩm, dấu hiệu sắp mở cửa hàng phần cứng.</p>
+<p>🧠 Công ty phần mềm lấn sang phần cứng và bán lẻ để kiểm soát kênh phân phối - nơi quyết định biên lợi nhuận và quan hệ trực tiếp với khách hàng.</p>
+<p class="q">❓ Kênh phân phối nào bạn đang thuê của người khác và sẽ phải trả giá nếu họ đổi luật chơi?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_18">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_18">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#19 · CafeBiz</div>
+<h3><a href="https://cafebiz.vn/the-gioi-rot-nghin-ty-usd-vao-ai-nhung-khao-sat-moi-he-lo-phan-ung-bat-ngo-tu-nguoi-tre-176261225104924139.chn" target="_blank" rel="noopener">Thế giới rót nghìn tỷ USD vào AI, nhưng khảo sát mới hé lộ phản ứng bất ngờ từ người trẻ</a></h3>
+<p>💡 Vốn đầu tư AI toàn cầu 2026 được dự báo vượt 1.000 tỷ USD nhưng khảo sát quy mô lớn cho thấy phản ứng bất ngờ từ người trẻ.</p>
+<p>🧠 Khoảng cách giữa dòng vốn và mức độ chấp nhận của người dùng là nơi sinh ra cả bong bóng lẫn cơ hội; đo nhu cầu thật trước khi đo ngân sách.</p>
+<p class="q">❓ Bạn có bằng chứng nào cho thấy khách hàng Việt sẵn sàng trả tiền cho tính năng AI, ngoài việc họ bấm thử một lần?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_19">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_19">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#20 · SEA Startups</div>
+<h3><a href="https://www.vietnam.vn/en/quy-dau-tu-mao-hiem-thanh-hoa-khoi-thong-nguon-luc-cho-cac-du-an-dmst" target="_blank" rel="noopener">Thanh Hoa Venture Capital Fund: Unlocking resources for innovation projects</a></h3>
+<p>💡 Thanh Hóa lập quỹ đầu tư mạo hiểm địa phương cho các dự án đổi mới sáng tạo.</p>
+<p>🧠 Vốn mạo hiểm có nguồn gốc ngân sách địa phương đang xuất hiện ở Việt Nam - nguồn tiền sớm nhưng kèm ràng buộc về địa bàn và báo cáo.</p>
+<p class="q">❓ Bạn sẵn sàng đánh đổi gì để nhận vốn nhà nước thay vì vốn tư nhân cho vòng đầu tiên?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_20">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_20">💬 Hỏi thêm</a>
+</div></article>
+</section>
+<section id="work"><h2>🏦 Your work</h2>
+<article class="card">
+<div class="meta">#21 · Hacker News</div>
+<h3><a href="https://crypto.news/coinbase-confirms-corporate-funds-theft/" target="_blank" rel="noopener">Coinbase Hack – $80M+ Stolen</a></h3>
+<p>💡 Coinbase xác nhận bị đánh cắp hơn 80 triệu USD tiền của công ty.</p>
+<p>🧠 Rủi ro vận hành và bảo mật là một khoản chi phí vốn có trong mô hình kinh doanh tài chính số; mất niềm tin đắt hơn nhiều so với số tiền bị mất.</p>
+<p class="q">❓ Nếu quỹ nội bộ của bạn bị rút trái phép đêm nay, trong bao lâu bạn phát hiện và bạn nói gì với khách hàng sáng mai?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_21">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_21">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#22 · CafeBiz</div>
+<h3><a href="https://cafebiz.vn/dien-may-xanh-len-tieng-ve-chieu-mao-danh-nhan-vien-ban-hang-gia-re-tren-mang-176261225221306837.chn" target="_blank" rel="noopener">Điện Máy Xanh lên tiếng về chiêu mạo danh nhân viên bán hàng giá rẻ trên mạng</a></h3>
+<p>💡 Kẻ gian mạo danh nhân viên Điện Máy Xanh, lợi dụng quy trình giao hàng - lắp đặt để khiến người mua chuyển khoản trước.</p>
+<p>🧠 Lừa đảo hiện đại tấn công vào kẽ hở quy trình chứ không vào hệ thống; ngân hàng có thể giảm thiệt hại bằng cảnh báo ngữ cảnh ngay trong luồng chuyển tiền tới tài khoản lạ.</p>
+<p class="q">❓ Bạn có thể chèn bước xác nhận nào vào luồng chuyển khoản mà vẫn không làm rớt tỷ lệ hoàn tất giao dịch?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_22">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_22">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#23 · VnExpress KHCN</div>
+<h3><a href="https://vnexpress.net/vneid-them-tien-ich-tim-lo-trinh-dat-ve-phuong-tien-giao-thong-5160282.html" target="_blank" rel="noopener">VNeID thêm tiện ích tìm lộ trình, đặt vé phương tiện giao thông</a></h3>
+<p>💡 VNeID bổ sung tìm lộ trình liên hoàn, tra cứu và đặt vé nhiều loại phương tiện trên một nền tảng.</p>
+<p>🧠 Gom nhiều bước rời rạc vào một luồng duy nhất là cách tăng tỷ lệ hoàn tất mà không cần thêm chi phí thu hút người dùng - và nó biến ứng dụng định danh thành kênh phân phối dịch vụ.</p>
+<p class="q">❓ Nếu VNeID trở thành cửa ngõ giao dịch của người dân, ngân hàng số của bạn là đối tác hay đối thủ?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_23">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_23">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#24 · Vietnam Briefing</div>
+<h3><a href="https://www.vietnam-briefing.com/news/vietnam-corporate-income-tax-finalisation-2026-decree-441.html/" target="_blank" rel="noopener">Vietnam Corporate Income Tax Finalisation 2026: What to Review Under Decree 441</a></h3>
+<p>💡 Nghị định 441 đặt ra những điểm phải rà soát khi quyết toán thuế thu nhập doanh nghiệp 2026.</p>
+<p>🧠 Hiểu luật thuế là kỹ năng kinh doanh cốt lõi: chi phí được trừ hay không quyết định trực tiếp lợi nhuận sau thuế và dòng tiền thật của doanh nghiệp.</p>
+<p class="q">❓ Nếu bạn mở công ty riêng năm sau, khoản chi nào bạn dễ bị loại khỏi chi phí hợp lệ nhất?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_24">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_24">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#25 · Product Hunt</div>
+<h3><a href="https://www.producthunt.com/products/vercel" target="_blank" rel="noopener">Vercel Drives</a></h3>
+<p>💡 Vercel Drives cung cấp lưu trữ tệp bền vững cho AI agent mà không cần sandbox.</p>
+<p>🧠 Hạ tầng dành riêng cho agent đang hình thành thành một lớp sản phẩm mới - dấu hiệu agent đang chuyển từ demo sang hệ thống chạy thật trong doanh nghiệp.</p>
+<p class="q">❓ Quy trình nội bộ nào trong ngân hàng của bạn đủ chuẩn hóa để giao cho một agent chạy đầu tiên?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_25">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_25">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#26 · VnExpress Thời Sự</div>
+<h3><a href="https://vnexpress.net/nhan-su-gen-y-dang-phai-om-viec-nhieu-hon-5160248.html" target="_blank" rel="noopener">Nhân sự gen Y đang phải &#x27;ôm việc&#x27; nhiều hơn</a></h3>
+<p>💡 Nhóm nhân sự sinh 1990-1996 đang kiêm nhiệm nhiều hơn 16% khối lượng công việc khi doanh nghiệp tái cấu trúc.</p>
+<p>🧠 Tái cấu trúc thường dồn việc lên nhóm giữa thay vì cắt việc; người làm sản phẩm nên biến sự kiêm nhiệm thành phạm vi ảnh hưởng được ghi nhận, không phải gánh nặng âm thầm.</p>
+<p class="q">❓ Trong số việc bạn đang ôm, việc nào thực sự tạo đòn bẩy cho sự nghiệp và việc nào chỉ lấp chỗ trống?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20261226_26">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20261226_26">💬 Hỏi thêm</a>
+</div></article>
+</section>
+<section id="insights"><h2>🧭 Insight mang vào công việc</h2>
+<table class="insights"><tr><th>Xu hướng</th><th>Hàm ý chiến lược</th></tr>
+<tr><td>Tỷ giá USD/VND hạ nhiệt 5 phiên liên tiếp trong khi Dragon Capital dự báo lãi suất huy động 2027 đi ngang.</td><td>Tôi cho rằng cửa sổ chi phí vốn ổn định này nên được dùng để tái cơ cấu nguồn vốn (tăng tỷ trọng CASA, kỳ hạn dài giá rẻ) thay vì chạy khuyến mãi lãi suất; đáng kiểm chứng bằng mô hình NIM theo kịch bản lãi suất phẳng.</td></tr>
+<tr><td>Giải chấp cổ phiếu Novaland, Hưng Thịnh rút khỏi dự án từng chiết khấu 38%, VN-Index mất 70 điểm trong một tuần.</td><td>Giả thuyết: rủi ro tín dụng tiêu dùng gắn với bất động sản và chứng khoán sẽ xấu đi trước khi vĩ mô xấu; nên soi lại danh mục thẻ tín dụng và vay tín chấp theo nhóm khách hàng có thu nhập liên quan đến hai ngành này.</td></tr>
+<tr><td>VNeID mở rộng sang đặt vé giao thông, trong khi lừa đảo mạo danh nhân viên Điện Máy Xanh yêu cầu chuyển khoản vẫn hiệu quả.</td><td>Siêu ứng dụng nhà nước có thể trở thành điểm khởi tạo giao dịch lớn; nên thử nghiệm sớm vai trò lớp thanh toán/đối soát phía sau và đồng thời đẩy cảnh báo rủi ro ngay trong luồng chuyển khoản tới tài khoản lạ.</td></tr>
+<tr><td>VAT trở lại 10% từ 1/1/2027 và Nghị định 441 siết quyết toán thuế TNDN.</td><td>Chi phí tuân thủ và giá hàng hóa tăng đồng thời có thể bóp sức chi tiêu thẻ quý I/2027; nên mô phỏng tác động lên doanh số chi tiêu và doanh thu interchange trước khi chốt kế hoạch năm.</td></tr>
+<tr><td>Dự luật siết chip Mỹ - Trung và làn sóng AI chủ quyền, robot hình người của Trung Quốc.</td><td>Chi phí và nguồn cung hạ tầng AI sẽ phân mảnh theo địa chính trị; đáng cân nhắc chiến lược mô hình kép (mô hình mở chi phí thấp cho tác vụ nội bộ, mô hình thương mại cho tác vụ khách hàng) để không bị khóa vào một nhà cung cấp.</td></tr>
+</table></section>
+<section id="closing"><h2>🔭 Kết luận</h2><div class="closing">
+<b>Ba điều cần theo dõi</b><ul><li>Tỷ giá trung tâm và động thái điều hành của Ngân hàng Nhà nước sau chuỗi 5 phiên USD giảm.</li><li>Mức thuế chống trợ cấp chính thức của Mỹ với thủy sản Việt Nam sau kỷ lục xuất khẩu 12,5 tỷ USD.</li><li>Danh sách doanh nghiệp đăng ký IPO đầu 2027 và quy mô các thương vụ M&amp;A lớn tại Việt Nam.</li></ul>
+<p class="q">❓ Nếu lãi suất huy động đi ngang suốt 2027 còn VAT tăng lại 10% làm chi tiêu chậm, bạn sẽ bảo vệ biên lợi nhuận của sản phẩm thẻ bằng cách nào: cắt chi phí thu hút khách, tăng tỷ lệ kích hoạt, hay đổi cơ cấu phí?</p>
+</div></section>
+<footer>Chọn bởi Claude · Trang này được thay mới mỗi sáng — bấm 💾 Lưu để giữ lại tin.</footer>
+</div></body></html>

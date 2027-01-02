@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Daily Brief — Saturday, 02/01/2027</title>
+<style>
+:root {
+  --bg: #f6f5f1; --card: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e4e2dc;
+  --accent: #0b6e4f; --accent-soft: #e3f1ec; --concept: #fff6e0; --concept-line: #f0d9a0;
+  --up: #0f7a45; --up-soft: #dff2e7; --down: #b3261e; --down-soft: #f9e1df;
+  --warn: #9a6200; --warn-soft: #fbefd6; --flat: #2d5fa8; --flat-soft: #e2ebf8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121214; --card: #1c1c1f; --text: #ececef; --muted: #9a9aa2; --line: #2c2c31;
+    --accent: #4cc39a; --accent-soft: #173229; --concept: #2a2415; --concept-line: #5a4a24;
+    --up: #4fc98a; --up-soft: #16301f; --down: #f2867d; --down-soft: #3a1b19;
+    --warn: #e8b45a; --warn-soft: #33270f; --flat: #8fb3ec; --flat-soft: #1a2638;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+header h1 { font-size: 1.6rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+.date { color: var(--muted); margin: 0 0 16px; }
+.overview { font-size: 1.05rem; margin: 0 0 20px; }
+nav {
+  position: sticky; top: 0; z-index: 1; background: var(--bg);
+  display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+nav a {
+  flex: none; text-decoration: none; color: var(--text); background: var(--card);
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: .9rem;
+}
+.concept {
+  background: var(--concept); border: 1px solid var(--concept-line); border-radius: 14px;
+  padding: 16px 18px; margin: 16px 0 8px;
+}
+.concept .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.concept h2 { margin: 4px 0 8px; font-size: 1.2rem; }
+.concept p { margin: 0 0 8px; }
+.concept .eg { font-size: .9rem; color: var(--muted); margin: 0; }
+.concept .eg a { color: var(--accent); }
+section h2 { font-size: 1.25rem; margin: 32px 0 12px; scroll-margin-top: 64px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px 16px; margin: 0 0 12px;
+}
+.meta { font-size: .8rem; color: var(--muted); margin-bottom: 4px; }
+.card h3 { font-size: 1.05rem; margin: 0 0 8px; line-height: 1.4; }
+.card h3 a { color: var(--text); text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.card p { margin: 0 0 6px; font-size: .95rem; }
+.card .story { font-size: 1rem; margin-bottom: 10px; }
+.card .q { color: var(--muted); font-style: italic; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.actions a {
+  text-decoration: none; font-size: .88rem; padding: 6px 12px; border-radius: 8px;
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.money { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 16px 0 8px; }
+.money .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.money h2 { margin: 4px 0 6px; font-size: 1.2rem; scroll-margin-top: 64px; }
+.money h3 { font-size: .95rem; margin: 18px 0 8px; }
+.money p { margin: 0 0 8px; font-size: .95rem; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.pill { font-size: .78rem; padding: 3px 10px; border-radius: 999px; background: var(--flat-soft); color: var(--flat); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 12px; }
+.kpi { border: 1px solid var(--line); border-top: 3px solid var(--flat); border-radius: 10px; padding: 8px 10px; }
+.kpi.up { border-top-color: var(--up); } .kpi.down { border-top-color: var(--down); }
+.kpi .k { font-size: .75rem; color: var(--muted); }
+.kpi .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi .c { font-size: .8rem; font-variant-numeric: tabular-nums; }
+.up-t { color: var(--up); } .down-t { color: var(--down); } .flat-t { color: var(--muted); }
+.bars { font-size: .85rem; font-variant-numeric: tabular-nums; }
+.bars .g { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 10px 0 4px; }
+.bar { display: grid; grid-template-columns: minmax(84px, 30%) 1fr 64px; align-items: center; gap: 8px; padding: 3px 0; }
+.bar .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .track { position: relative; height: 12px; border-left: 0; }
+.bar .track::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid var(--line); }
+.bar .fill { position: absolute; top: 0; height: 100%; border-radius: 3px; }
+.bar .fill.up { left: 50%; background: var(--up); } .bar .fill.down { right: 50%; background: var(--down); }
+.bar .pct { text-align: right; }
+.bar.approx { opacity: .6; }
+.flows { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.flows td { padding: 6px 4px; border-top: 1px solid var(--line); vertical-align: top; }
+.flows td:first-child { white-space: nowrap; font-weight: 600; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.box { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: .88rem; }
+.box ul { margin: 4px 0 0; padding-left: 18px; }
+.money ol { margin: 0; padding-left: 20px; font-size: .92rem; }
+.small { font-size: .8rem; color: var(--muted); }
+.small a { color: var(--muted); }
+.insights { width: 100%; border-collapse: collapse; font-size: .92rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.insights th, .insights td { text-align: left; padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+.insights th { border-top: 0; font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.closing { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.closing ul { margin: 0 0 10px; padding-left: 20px; }
+@media (max-width: 480px) { .cols { grid-template-columns: 1fr; } }
+footer { color: var(--muted); font-size: .85rem; margin-top: 40px; text-align: center; }
+</style></head><body><div class="wrap">
+<header><h1>🗞 Daily Brief</h1>
+<p class="date">Saturday, 02/01/2027 · 23 tin chọn lọc từ 95 tiêu đề</p>
+<p class="overview">Mỹ và Israel không kích Iran trở lại, có thể khiến giá dầu biến động mạnh. Tại Việt Nam, sàn lương đóng bảo hiểm xã hội tăng từ 1/1/2027.</p>
+</header>
+<nav>
+<a href="#concept">💡 Concept</a>
+<a href="#must_know">🌍 Must know</a>
+<a href="#business">🧠 How business works</a>
+<a href="#opportunities">🚀 Money &amp; opportunities</a>
+<a href="#work">🏦 Your work</a>
+<a href="#insights">🧭 Insight</a>
+</nav>
+<div class="concept" id="concept">
+<div class="label">Concept of the day</div>
+<h2>Information asymmetry (Bất cân xứng thông tin)</h2>
+<p>Bất cân xứng thông tin xảy ra khi một bên trong giao dịch biết nhiều hơn bên kia. Ví dụ, người nhắn tin với một tài khoản bán hàng có thể không biết mình đang nói chuyện với bot AI. Với dữ liệu cũng vậy: Anthropic cho biết đã vô tình gửi tiêu đề trò chuyện và dữ liệu vị trí của người dùng Claude cho bên chống gian lận Sift trong hơn hai năm. Người dùng khó tự phát hiện việc này, nên họ phải dựa vào lời công bố của công ty. Khi khách hàng thấy mình bị giấu thông tin, họ có thể rời đi hoặc đòi thêm bảo đảm, vì vậy minh bạch sớm giúp giảm chi phí mất niềm tin.</p>
+<p class="eg">Ví dụ hôm nay: <a href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift" target="_blank" rel="noopener">Anthropic says it ‘unintentionally’ sent chat and location data to a third party</a></p>
+</div>
+<section id="must_know"><h2>🌍 Must know</h2>
+<article class="card">
+<div class="meta">#1 · Axios</div>
+<h3><a href="https://www.axios.com/2027/01/01/us-strikes-iran-major-combat" target="_blank" rel="noopener">Mỹ và Israel tấn công quy mô lớn vào Iran</a></h3>
+<p class="story">Mỹ và Israel ngày 1/1 tiến hành không kích nhiều mục tiêu tại Iran, nối lại giao tranh lớn. Quân đội Israel cho biết đã phát hiện tên lửa Iran phóng về phía nước này.</p>
+<p>💡 Giá dầu và thị trường tài chính toàn cầu có thể biến động mạnh, nhất là nếu Iran đánh vào hạ tầng năng lượng trong khu vực.</p>
+<p>🧠 Với rủi ro lớn ngoài tầm kiểm soát, nên chuẩn bị sẵn kịch bản ứng phó trước khi nó xảy ra.</p>
+<p class="q">❓ Nếu giá năng lượng và tỷ giá biến động mạnh, kế hoạch nào của bạn bị ảnh hưởng trước tiên?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_1">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_1">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#2 · VnEconomy Thế giới</div>
+<h3><a href="https://vneconomy.vn/thi-truong-hang-hoa-co-ban-2026-gia-dau-tho-va-cao-su-tang-manh-nhat.htm" target="_blank" rel="noopener">Giá dầu Brent tăng 48% trong năm 2026</a></h3>
+<p class="story">Dầu thô dẫn đầu đà tăng của hàng hóa cơ bản năm 2026, với giá dầu Brent tăng 48%. Nguyên nhân là chiến tranh Mỹ - Iran gây cú sốc nguồn cung dầu lớn nhất lịch sử.</p>
+<p>💡 Giá năng lượng cao có thể làm tăng chi phí vận chuyển và gây thêm áp lực lạm phát cho doanh nghiệp, người tiêu dùng.</p>
+<p>🧠 Khi chi phí đầu vào phụ thuộc một nguồn dễ gián đoạn, nên tính trước phương án thay thế.</p>
+<p class="q">❓ Chi phí nào trong sản phẩm của bạn nhạy nhất với giá năng lượng?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_2">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_2">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#3 · VnExpress Kinh Doanh</div>
+<h3><a href="https://vnexpress.net/trung-quoc-se-dap-tra-luat-cam-nhap-khau-oto-cua-my-5162656.html" target="_blank" rel="noopener">Trung Quốc tuyên bố đáp trả luật Mỹ cấm nhập ô tô Trung Quốc</a></h3>
+<p class="story">Trung Quốc ngày 1/1 tuyên bố sẽ đáp trả luật Mỹ cấm nhập ô tô Trung Quốc ít nhất đến năm 2042. Bắc Kinh cho biết sẽ công bố biện pháp cụ thể &quot;vào thời điểm thích hợp&quot;.</p>
+<p>💡 Hãng xe Trung Quốc mất đường vào thị trường Mỹ, còn hãng xe Mỹ có thể chịu biện pháp trả đũa tại Trung Quốc.</p>
+<p>🧠 Một thị trường có thể đóng lại vì chính sách, nên tránh đặt toàn bộ kỳ vọng tăng trưởng vào một nơi.</p>
+<p class="q">❓ Sản phẩm của bạn đang phụ thuộc vào đối tác hay thị trường nào có rủi ro chính sách?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_3">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_3">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#4 · CafeF</div>
+<h3><a href="https://cafef.vn/gan-2-ty-usd-von-ngoai-dang-cho-giai-ngan-vao-chung-khoan-viet-nam-1882701012244391.chn" target="_blank" rel="noopener">VNDIRECT: Gần 2 tỷ USD vốn ngoại thụ động chờ vào Việt Nam năm 2027</a></h3>
+<p class="story">Chứng khoán VNDIRECT ước tính khoảng 90% trong 2,2 tỷ USD vốn thụ động nhờ FTSE Russell nâng hạng sẽ giải ngân năm 2027. Vốn thụ động là tiền từ các quỹ đầu tư bám theo chỉ số.</p>
+<p>💡 Nhà đầu tư và công ty chứng khoán có thể hưởng lợi nếu dòng tiền này vào thị trường đúng lộ trình.</p>
+<p>🧠 Khi đã biết lịch của một nguồn cầu lớn, có thể chuẩn bị năng lực phục vụ từ sớm.</p>
+<p class="q">❓ Ngân hàng bạn có sản phẩm nào đón được nhu cầu đầu tư chứng khoán tăng lên?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_4">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_4">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#5 · VnEconomy Thế giới</div>
+<h3><a href="https://vneconomy.vn/gia-vang-va-usd-dong-loat-tang-manh-trong-phien-cuoi-nam-2026.htm" target="_blank" rel="noopener">Giá vàng giảm 17% trong năm 2026, mạnh nhất 13 năm</a></h3>
+<p class="story">Giá vàng thế giới mất 17% trong năm 2026 dù tăng gần 1,5% ở phiên cuối năm 31/12. Triển vọng lãi suất cao kéo dài, USD mạnh và lợi suất trái phiếu Mỹ tăng đã ép giá xuống.</p>
+<p>💡 Người giữ vàng chịu thiệt trong năm qua, và áp lực có thể còn nếu Mỹ tiếp tục tăng lãi suất.</p>
+<p>🧠 Tài sản được xem là an toàn vẫn có thể giảm sâu khi môi trường lãi suất thay đổi.</p>
+<p class="q">❓ Khách hàng của bạn có đang hiểu đúng rủi ro của kênh tiết kiệm, đầu tư họ chọn?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_5">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_5">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#6 · VnExpress Thời Sự</div>
+<h3><a href="https://vnexpress.net/tien-luong-lam-can-cu-dong-bhxh-thay-doi-the-nao-tu-1-1-2027-5162242.html" target="_blank" rel="noopener">Sàn lương đóng bảo hiểm xã hội bắt buộc tăng từ 1/1/2027</a></h3>
+<p class="story">Từ 1/1/2027, mức lương thấp nhất để đóng bảo hiểm xã hội bắt buộc là 4,04 đến 5,7 triệu đồng mỗi tháng, tùy vùng. Mức sàn này tăng theo lương tối thiểu vùng mới.</p>
+<p>💡 Người đang đóng ở mức sàn sẽ bị trích nhiều hơn, còn doanh nghiệp phải tăng phần đóng và cập nhật bảng lương.</p>
+<p>🧠 Quy định thay đổi theo mốc ngày nên được đưa sớm vào lịch rà soát hệ thống và quy trình.</p>
+<p class="q">❓ Sản phẩm của bạn có dùng lương tối thiểu vùng làm tham số cần cập nhật không?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_6">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_6">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#7 · VnEconomy Thế giới</div>
+<h3><a href="https://vneconomy.vn/tong-thong-trump-tang-thue-quan-doi-voi-o-to-canada-len-35.htm" target="_blank" rel="noopener">Ông Trump nâng thuế ô tô Canada lên 35%</a></h3>
+<p class="story">Mỹ ngày 31/12 công bố nâng thuế ô tô con và linh kiện Canada từ 25% lên 35%. Xe, linh kiện đạt ưu đãi theo hiệp định Bắc Mỹ chỉ chịu thuế trên phần giá trị ngoài Mỹ.</p>
+<p>💡 Toyota và Honda, hai hãng xuất xe từ Canada sang Mỹ, chịu ảnh hưởng lớn nhất, và Canada đang cân nhắc đáp trả.</p>
+<p>🧠 Chuỗi cung ứng gắn chặt qua biên giới tiết kiệm chi phí nhưng dễ tổn thương khi quan hệ thương mại xấu đi.</p>
+<p class="q">❓ Đối tác nào của bạn nếu đổi điều khoản đột ngột sẽ làm chi phí tăng mạnh?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_7">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_7">💬 Hỏi thêm</a>
+</div></article>
+</section>
+<section id="business"><h2>🧠 How business works</h2>
+<article class="card">
+<div class="meta">#8 · VnExpress Kinh Doanh</div>
+<h3><a href="https://vnexpress.net/khong-trong-hat-de-cuoi-viet-nam-van-thu-hon-nua-ty-usd-5162557.html" target="_blank" rel="noopener">Việt Nam thu 637 triệu USD từ xuất khẩu hạt dẻ cười</a></h3>
+<p class="story">Việt Nam xuất khẩu khoảng 637 triệu USD hạt dẻ cười trong 11 tháng năm 2026, tăng 138% so với cùng kỳ. Nước này gần như không trồng thương mại mà nhập hạt về chế biến rồi xuất đi.</p>
+<p>💡 Doanh nghiệp chế biến có thể hưởng lợi, nhưng cũng phụ thuộc lớn vào nguồn hạt nhập khẩu.</p>
+<p>🧠 Có thể tạo giá trị ở khâu chế biến, đóng gói mà không cần sở hữu nguồn nguyên liệu.</p>
+<p class="q">❓ Trong chuỗi giá trị của bạn, khâu nào đội ngũ có thể làm tốt hơn hẳn người khác?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_8">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_8">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#9 · BIG (Matt Stoller)</div>
+<h3><a href="https://www.thebignewsletter.com/p/how-forced-arbitration-is-shutting" target="_blank" rel="noopener">Hai tác giả Mỹ: Trọng tài bắt buộc đang bóp nghẹt hiệu thuốc độc lập</a></h3>
+<p class="story">Matt Stoller và Seth Frotman cho rằng điều khoản trọng tài bắt buộc khiến nhiều hiệu thuốc độc lập ở Mỹ không thể kiện ra tòa. Bên họ tố cáo chèn ép là các công ty trung gian quản lý quyền lợi thuốc.</p>
+<p>💡 Theo hai tác giả, sức ép từ các công ty trung gian còn khiến người bệnh phải chờ lâu và chịu dịch vụ kém đi.</p>
+<p>🧠 Điều khoản giải quyết tranh chấp trong hợp đồng với nền tảng lớn đáng được đọc kỹ như điều khoản giá.</p>
+<p class="q">❓ Hợp đồng người dùng hay đối tác của bạn đang giới hạn quyền khiếu nại của họ ra sao?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_9">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_9">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#10 · The Verge</div>
+<h3><a href="https://www.theverge.com/tech/1063999/google-pixel-11-price-hike" target="_blank" rel="noopener">Google tăng giá điện thoại Pixel 11, cao nhất thêm 350 USD</a></h3>
+<p class="story">Google đã tăng giá dòng Pixel 11, trong đó bản Pixel 11 Pro 1TB đắt thêm 350 USD. Theo The Verge, nhiều hãng công nghệ cũng tăng giá khi nhu cầu AI làm căng nguồn cung bộ nhớ.</p>
+<p>💡 Người mua thiết bị phải trả nhiều hơn, và giá điện thoại, máy tính khác có thể tiếp tục chịu áp lực.</p>
+<p>🧠 Khi chi phí linh kiện tăng, có thể điều chỉnh giá khác nhau giữa các phiên bản thay vì tăng đều.</p>
+<p class="q">❓ Nếu chi phí đầu vào tăng, bạn sẽ tăng giá ở gói nào trước?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_10">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_10">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#11 · CafeF</div>
+<h3><a href="https://cafef.vn/mot-ca-map-dinh-dam-tren-thi-truong-chung-khoan-viet-nam-bi-rut-rong-hon-19000-ty-dong-trong-3-nam-188270101224555908.chn" target="_blank" rel="noopener">Quỹ Fubon ETF bị rút ròng hơn 19.000 tỷ đồng trong 3 năm</a></h3>
+<p class="story">Quỹ Fubon FTSE Vietnam ETF của Đài Loan bị rút ròng hơn 19.000 tỷ đồng trong ba năm đến cuối tháng 11/2026. Quy mô quỹ hiện chỉ còn gần 7.500 tỷ đồng.</p>
+<p>💡 Các cổ phiếu quỹ nắm nhiều như VIC, VHM, HPG có thể chịu thêm sức ép bán nếu đà rút vốn tiếp diễn.</p>
+<p>🧠 Tiền vào nhanh theo xu hướng cũng có thể rút ra, nên theo dõi khả năng giữ chân bên cạnh thu hút mới.</p>
+<p class="q">❓ Bạn đang đo tiền và người dùng rời đi kỹ bằng lúc họ đến chưa?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_11">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_11">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#12 · CafeF</div>
+<h3><a href="https://cafef.vn/chu-tich-hodeco-va-nguoi-than-bi-ban-giai-chap-hon-4-trieu-co-phieu-hdc-188270101185834057.chn" target="_blank" rel="noopener">Gia đình Chủ tịch Hodeco bị bán giải chấp gần 4,4 triệu cổ phiếu</a></h3>
+<p class="story">Công ty chứng khoán đã bán gần 4,4 triệu cổ phiếu HDC của Chủ tịch Hodeco Đoàn Hữu Thuận và người thân cuối tháng 12/2026. Bán giải chấp là bán cổ phiếu thế chấp để thu hồi nợ vay.</p>
+<p>💡 Cổ đông HDC có thể lo ngại thêm về áp lực bán và tình hình vay vốn của nhóm lãnh đạo.</p>
+<p>🧠 Vay bằng tài sản dễ biến động có thể khiến người vay mất tài sản đúng lúc giá bất lợi.</p>
+<p class="q">❓ Sản phẩm cho vay của bạn cảnh báo khách hàng sớm đến đâu trước khi xử lý tài sản?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_12">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_12">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#13 · CafeBiz Câu chuyện KD</div>
+<h3><a href="https://cafebiz.vn/cong-ty-det-may-69-nam-tuoi-chinh-thuc-doi-ten-thanh-doanh-nghiep-bat-dong-san-von-dieu-le-tang-gap-11-lan-176270101100345461.chn" target="_blank" rel="noopener">Công ty dệt may Textaco đổi thành doanh nghiệp bất động sản Pristie</a></h3>
+<p class="story">Công ty Vải sợi May mặc Miền Bắc, hoạt động từ năm 1957, đã đổi tên thành Bất động sản Pristie. Trước đó, vốn điều lệ tăng từ 57 tỷ lên 622 tỷ đồng và cổ đông chi phối thay đổi.</p>
+<p>💡 Cổ đông cũ giờ nắm tỷ lệ nhỏ hơn nhiều trong một công ty có hướng kinh doanh khác.</p>
+<p>🧠 Đổi chủ sở hữu thường có thể kéo theo đổi hướng kinh doanh, nên theo dõi cơ cấu cổ đông của đối tác.</p>
+<p class="q">❓ Đối tác quan trọng của bạn gần đây có đổi chủ hay đổi chiến lược không?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_13">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_13">💬 Hỏi thêm</a>
+</div></article>
+</section>
+<section id="opportunities"><h2>🚀 Money &amp; opportunities</h2>
+<article class="card">
+<div class="meta">#14 · VnExpress Kinh Doanh</div>
+<h3><a href="https://vnexpress.net/tasco-auto-chung-toi-phai-hoan-thanh-ca-he-sinh-thai-phuc-vu-nguoi-di-xe-5162596.html" target="_blank" rel="noopener">Tasco Auto đặt mục tiêu 10.000 trụ sạc nhanh đến năm 2030</a></h3>
+<p class="story">Nhà phân phối ô tô Tasco Auto đặt mục tiêu phát triển ít nhất 10.000 trụ sạc nhanh đến năm 2030. Tổng giám đốc Hoàng Anh Tuấn cho biết 80% khách đến mua xe đều hỏi sạc ở đâu.</p>
+<p>💡 Người dùng xe điện có thể có thêm điểm sạc, nhất là ở thành phố lớn và trên cao tốc.</p>
+<p>🧠 Đôi khi muốn bán được sản phẩm chính, doanh nghiệp phải giải quyết luôn hạ tầng đi kèm.</p>
+<p class="q">❓ Rào cản nào ngoài sản phẩm đang khiến khách hàng của bạn chần chừ?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_14">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_14">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#15 · VnExpress Thời Sự</div>
+<h3><a href="https://vnexpress.net/tai-xe-cong-nghe-tinh-duong-muu-sinh-khi-pho-co-cam-xe-xang-5159285.html" target="_blank" rel="noopener">Hà Nội cấm xe máy công nghệ chạy xăng trong vùng phát thải thấp</a></h3>
+<p class="story">Từ 1/1/2027, xe máy xăng chở khách, giao hàng qua app không được vào vùng phát thải thấp ở một phần phường Hoàn Kiếm và Cửa Nam. Một số tài xế chuyển địa bàn, số khác tính mua xe điện trả góp.</p>
+<p>💡 Tài xế có thể giảm thu nhập hoặc thêm nợ trả góp, còn khách trong khu vực có thể khó đặt xe hơn.</p>
+<p>🧠 Quy định mới có thể tạo nhu cầu tài chính mới, nhưng sản phẩm cần vừa với thu nhập người dùng.</p>
+<p class="q">❓ Ngân hàng bạn có thể thiết kế khoản trả góp xe điện phù hợp với thu nhập theo ngày không?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_15">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_15">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#16 · CafeBiz Câu chuyện KD</div>
+<h3><a href="https://cafebiz.vn/hang-xe-trung-quoc-dang-ban-tai-viet-nam-chuan-bi-dua-cong-nghe-dinh-cua-chop-len-xe-dien-bat-tay-voi-doi-thu-cua-tesla-mo-ra-cuoc-choi-moi-khien-ca-nganh-o-to-chu-y-176270101184657976.chn" target="_blank" rel="noopener">Geely dự kiến ra xe Lynk &amp; Co thay được pin năm 2027</a></h3>
+<p class="story">Hãng xe Trung Quốc Geely dự kiến ra mắt mẫu Lynk &amp; Co đầu tiên có thể thay pin vào năm 2027. Trước đó, Geely đã bắt tay hãng xe điện Nio để cùng phát triển công nghệ đổi pin.</p>
+<p>💡 Người mua xe Lynk &amp; Co trong tương lai nhiều khả năng được dùng mạng lưới trạm đổi pin của Nio tại Trung Quốc.</p>
+<p>🧠 Dùng chung hạ tầng với đối thủ có thể giúp chia chi phí và phủ thị trường nhanh hơn.</p>
+<p class="q">❓ Có hạ tầng nào bạn nên dùng chung thay vì tự xây?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_16">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_16">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#17 · SEA Startups</div>
+<h3><a href="https://www.businesstimes.com.sg/companies-markets/singapore-doubles-down-deep-tech-funding-surges-research-commercialisation-gains-traction" target="_blank" rel="noopener">Singapore chiếm 99% vốn công nghệ chuyên sâu ở Đông Nam Á</a></h3>
+<p class="story">Theo Tracxn, vốn cho startup công nghệ chuyên sâu (dựa trên nghiên cứu khoa học) ở Đông Nam Á đạt 4,5 tỷ USD năm 2026, tăng hơn sáu lần. Singapore chiếm 99%, còn Việt Nam đứng thứ hai nhưng rất xa.</p>
+<p>💡 Startup công nghệ chuyên sâu Việt Nam có thể khó cạnh tranh vốn và nhân tài với Singapore.</p>
+<p>🧠 Nghiên cứu dễ thành sản phẩm hơn khi bắt đầu từ câu hỏi mà thị trường quan tâm.</p>
+<p class="q">❓ Dự án công nghệ bạn đang theo trả lời câu hỏi nào mà người dùng thật sự quan tâm?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_17">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_17">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#18 · VnExpress Thời Sự</div>
+<h3><a href="https://vnexpress.net/nhung-tuyen-cao-toc-moi-mo-loi-ket-noi-phia-nam-5161297.html" target="_blank" rel="noopener">Phía Nam thêm các tuyến cao tốc nối vùng và sân bay Long Thành</a></h3>
+<p class="story">Cao tốc Bến Lức - Long Thành và Biên Hòa - Vũng Tàu đã thông toàn tuyến. Hai tuyến này tăng kết nối giữa các tỉnh, giảm tải đường hiện hữu và dẫn về sân bay Long Thành, nơi chưa khai thác.</p>
+<p>💡 Người dân và doanh nghiệp vận tải phía Nam có thể đi lại nhanh hơn, ít phải qua trung tâm TP HCM.</p>
+<p>🧠 Hạ tầng mới thường có thể làm đổi luồng khách, nên xem lại nơi đặt dịch vụ từ sớm.</p>
+<p class="q">❓ Tuyến đường mới có mở ra khu vực khách hàng nào bạn nên để mắt?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_18">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_18">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#19 · SEA Startups</div>
+<h3><a href="https://www.lokmattimes.com/business/indonesias-impact-investment-sector-continues-to-attract-global-capital-amid-selective-funding-a001-w01/" target="_blank" rel="noopener">Indonesia vẫn hút vốn đầu tư tác động từ nước ngoài</a></h3>
+<p class="story">Liên minh Đầu tư Tác động Indonesia cho biết nước này vẫn thu hút vốn quốc tế đầu tư vừa tìm lợi nhuận vừa tạo lợi ích xã hội, môi trường. Dịch vụ tài chính nhận nhiều vốn nhất giai đoạn 2015-2026.</p>
+<p>💡 Các công ty tài chính số phục vụ doanh nghiệp nhỏ tại Indonesia có thể tiếp tục được nhà đầu tư dài hạn chú ý.</p>
+<p>🧠 Nhóm khách hàng chưa được phục vụ tốt có thể là thị trường lớn nếu mô hình kinh doanh bền vững.</p>
+<p class="q">❓ Nhóm khách hàng nào ngân hàng bạn còn bỏ ngỏ vì khó chấm điểm tín dụng?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_19">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_19">💬 Hỏi thêm</a>
+</div></article>
+</section>
+<section id="work"><h2>🏦 Your work</h2>
+<article class="card">
+<div class="meta">#20 · The Verge</div>
+<h3><a href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift" target="_blank" rel="noopener">Anthropic thừa nhận gửi nhầm tiêu đề chat và vị trí cho bên thứ ba</a></h3>
+<p class="story">Anthropic cho biết đã &quot;vô ý&quot; gửi tiêu đề cuộc trò chuyện trên Claude cho Sift, nền tảng chống gian lận, trong hơn hai năm. Ứng dụng di động cũng có thể đã chia sẻ vị trí nếu người dùng cấp quyền.</p>
+<p>💡 Người dùng Claude có thể bị lộ nội dung riêng tư vì tiêu đề đôi khi trích nguyên văn câu lệnh.</p>
+<p>🧠 Dữ liệu gửi cho bên cung cấp dịch vụ nên được giới hạn ở mức tối thiểu và kiểm tra định kỳ.</p>
+<p class="q">❓ Bạn có biết app của mình đang gửi những trường dữ liệu nào cho bên thứ ba?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_20">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_20">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#21 · The Verge</div>
+<h3><a href="https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder" target="_blank" rel="noopener">Hãng ghi âm AI Plaud bị tin tặc truy cập bản ghi của khách</a></h3>
+<p class="story">Plaud cho biết kẻ xâm nhập đã truy cập bản ghi âm, bản chép lời và tóm tắt AI của một phần khách hàng, sự cố được phát hiện ngày 15/12. Hãng không tiết lộ số người bị ảnh hưởng.</p>
+<p>💡 Khách hàng và cả người bị họ ghi âm có thể bị lộ nội dung trò chuyện riêng.</p>
+<p>🧠 Dữ liệu càng nhạy cảm thì càng nên hạn chế lưu trữ và chuẩn bị sẵn cách thông báo khi có sự cố.</p>
+<p class="q">❓ Nếu rò rỉ dữ liệu, đội bạn có xác định nhanh được khách nào bị ảnh hưởng không?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_21">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_21">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#22 · The Verge</div>
+<h3><a href="https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027" target="_blank" rel="noopener">Nhiều bang Mỹ áp dụng luật công nghệ mới từ 1/1/2027</a></h3>
+<p class="story">Nhiều bang ở Mỹ bắt đầu áp dụng quy định mới về AI và mạng xã hội từ 1/1/2027, như siết cách chatbot tương tác với trẻ em. Riêng quy định của New York về bảng tin do thuật toán đề xuất hiệu lực ngày 25/1.</p>
+<p>💡 Các công ty AI và mạng xã hội phục vụ người dùng tại những bang này phải điều chỉnh sản phẩm.</p>
+<p>🧠 Thiết kế sẵn khả năng bật, tắt tính năng theo độ tuổi và địa bàn có thể giúp thích ứng với luật nhanh hơn.</p>
+<p class="q">❓ Sản phẩm của bạn có dễ đổi trải nghiệm theo nhóm tuổi nếu quy định yêu cầu không?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_22">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_22">💬 Hỏi thêm</a>
+</div></article>
+<article class="card">
+<div class="meta">#23 · Hacker News</div>
+<h3><a href="https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/" target="_blank" rel="noopener">Chuyên gia phần mềm: Điểm nghẽn là nhu cầu, không phải tốc độ viết mã</a></h3>
+<p class="story">Một bài viết trên blog Codemanship cho rằng số ứng dụng mới tăng nhanh nhưng người dùng hầu như không tải hay dùng thêm. Tác giả kết luận viết mã nhanh hơn không giúp ích nếu thiếu nhu cầu.</p>
+<p>💡 Đội sản phẩm dùng AI để làm nhanh hơn vẫn có thể khó tăng người dùng nếu chọn sai vấn đề.</p>
+<p>🧠 Trước khi tăng tốc làm tính năng, nên kiểm tra xem có ai đang thật sự cần nó.</p>
+<p class="q">❓ Tính năng gần nhất bạn ra mắt giải quyết nhu cầu nào đã được kiểm chứng?</p>
+<div class="actions">
+<a href="https://t.me/ponews19042026bot?start=save_20270102_23">💾 Lưu</a>
+<a href="https://t.me/ponews19042026bot?start=ask_20270102_23">💬 Hỏi thêm</a>
+</div></article>
+</section>
+<section id="insights"><h2>🧭 Insight mang vào công việc</h2>
+<table class="insights"><tr><th>Xu hướng</th><th>Hàm ý chiến lược</th></tr>
+<tr><td>Xung đột Iran và giá dầu tăng xuất hiện cùng lúc với đà tăng của USD.</td><td>Theo tôi, ngân hàng nên thử kịch bản dầu và USD cùng tăng. Cần xem chi phí vốn, chi tiêu thẻ và nợ xấu thay đổi ra sao trong kịch bản đó.</td></tr>
+<tr><td>Plaud và Anthropic đều gặp sự cố liên quan đến dữ liệu trò chuyện của người dùng.</td><td>Nên rà lại từng trường dữ liệu đang gửi cho đối tác chống gian lận và AI. Giả thuyết đáng kiểm tra là nhiều trường có thể bỏ mà chất lượng phát hiện gian lận không giảm.</td></tr>
+<tr><td>Hà Nội hạn chế xe máy công nghệ chạy xăng, còn Tasco Auto và Geely đầu tư vào sạc và thay pin.</td><td>Khoản vay mua xe điện cho tài xế công nghệ là một hướng đáng thử. Lịch trả nợ có thể chia nhỏ theo thu nhập hằng ngày, nhưng cần kiểm tra rủi ro thu nhập giảm khi địa bàn bị thu hẹp.</td></tr>
+<tr><td>Một quỹ ETF lớn bị rút vốn nhiều năm, trong khi gần 2 tỷ USD vốn ngoại được ước tính đang chờ vào chứng khoán Việt Nam.</td><td>Nếu làm sản phẩm đầu tư trong ứng dụng ngân hàng, nên đo tỷ lệ khách giữ tiền qua các đợt thị trường giảm. Số tài khoản mở mới dễ tăng theo sóng và có thể gây hiểu lầm.</td></tr>
+</table></section>
+<section id="closing"><h2>🔭 Kết luận</h2><div class="closing">
+<b>Ba điều cần theo dõi</b><ul><li>Giá dầu phản ứng thế nào sau các cuộc tấn công mới vào Iran.</li><li>Trung Quốc chọn biện pháp nào để đáp trả luật cấm nhập ô tô của Mỹ.</li><li>Dòng vốn theo đợt nâng hạng của FTSE Russell vào Việt Nam nhanh hay chậm so với ước tính.</li></ul>
+<p class="q">❓ Nếu ngày mai phải công khai với khách hàng mọi dữ liệu đang gửi cho đối tác AI và chống gian lận, bạn sẽ cắt phần nào trước?</p>
+</div></section>
+<footer>Chọn bởi Claude · Trang này được thay mới mỗi sáng — bấm 💾 Lưu để giữ lại tin.</footer>
+</div></body></html>
